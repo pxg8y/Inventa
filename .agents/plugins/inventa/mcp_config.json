@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "inventa": {
+      "command": "uv",
+      "args": [
+        "run",
+        "inventa",
+        "serve",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}

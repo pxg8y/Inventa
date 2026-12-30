@@ -1,0 +1,35 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.json
+htmlcov/
+
+# Local runtime vault (SQLite DB, CAS PDF blobs, rendered PNGs, exports)
+data/
+*.inventa.zip
+
+# Personal / machine-local scripts and secrets
+local/
+.env
+.env.*
+!.env.example
+*.log
+
+# Node dependencies (MCP App source lives in mcp-app/; built bundle lives in src/inventa/static/mcp_app.html)
+mcp-app/node_modules/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

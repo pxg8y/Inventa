@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="invBg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="invAccent" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <!-- 10% margin baked in (13..115) for Antigravity plugin frame compatibility -->
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="url(#invBg)" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.45"/>
+  <!-- IC package pins -->
+  <g stroke="#38bdf8" stroke-width="4" stroke-linecap="round">
+    <line x1="44" y1="26" x2="44" y2="36"/>
+    <line x1="64" y1="26" x2="64" y2="36"/>
+    <line x1="84" y1="26" x2="84" y2="36"/>
+    <line x1="44" y1="92" x2="44" y2="102"/>
+    <line x1="64" y1="92" x2="64" y2="102"/>
+    <line x1="84" y1="92" x2="84" y2="102"/>
+    <line x1="26" y1="48" x2="36" y2="48"/>
+    <line x1="26" y1="64" x2="36" y2="64"/>
+    <line x1="26" y1="80" x2="36" y2="80"/>
+    <line x1="92" y1="48" x2="102" y2="48"/>
+    <line x1="92" y1="64" x2="102" y2="64"/>
+    <line x1="92" y1="80" x2="102" y2="80"/>
+  </g>
+  <!-- Chip body + datasheet page motif -->
+  <rect x="36" y="36" width="56" height="56" rx="10" fill="#0b1324" stroke="url(#invAccent)" stroke-width="3.5"/>
+  <circle cx="45" cy="45" r="3" fill="#38bdf8"/>
+  <line x1="46" y1="56" x2="82" y2="56" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="46" y1="66" x2="76" y2="66" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="46" y1="76" x2="68" y2="76" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</svg>

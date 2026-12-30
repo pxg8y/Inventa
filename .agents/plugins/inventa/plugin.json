@@ -1,0 +1,15 @@
+{
+  "name": "inventa",
+  "displayName": "Inventa Component & Datasheet Library",
+  "version": "1.0.0",
+  "author": "pxg8y",
+  "homepage": "https://github.com/pxg8y/Inventa",
+  "repository": "https://github.com/pxg8y/Inventa",
+  "description": "Autonomous MCP component specification and datasheet library: store PDF datasheets, search via FTS5 & SI units, extract tables/pinouts, and audit schematic checklists.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Ingest a component datasheet by URL or PDF into Inventa and extract its specs, pinout, and critical design rules",
+    "Search Inventa for a voltage regulator covering v_in = 12V and compare matching components",
+    "Compile a complete schematic, strapping-pin, and PCB layout checklist from Inventa for my BOM"
+  ]
+}

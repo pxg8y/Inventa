@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Inventa — Component Specification &amp; Datasheet Library</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <img src="/assets/logo.svg" alt="" class="brand-logo" width="32" height="32">
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Inventa</h1>
+            <span class="badge badge-info" id="mcpEndpointBadge" title="MCP Streamable HTTP Endpoint">MCP /mcp</span>
+          </div>
+          <p class="brand-subtitle">Autonomous Component Specification &amp; Datasheet Intelligence Library</p>
+        </div>
+      </div>
+
+      <div class="search-cluster">
+        <label for="globalSearchInput" class="sr-only">Search component library and datasheet pages</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+          </svg>
+          <input
+            type="search"
+            id="globalSearchInput"
+            placeholder="Search MPN, LCSC, pin (GPIO9, CC1), or datasheet text…"
+            autocomplete="off"
+          >
+          <kbd class="kbd-hint" aria-hidden="true">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="actions-cluster">
+        <button type="button" class="btn btn-ghost" id="btnThemeToggle" aria-label="Toggle color theme" title="Switch System / Dark / Light theme">
+          <span id="themeIconLabel">Theme</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnOpenCompare" disabled>
+          Compare (<span id="compareCount" class="tabular-nums">0</span>)
+        </button>
+        <button type="button" class="btn btn-primary" id="btnOpenIngest">
+          + Ingest Datasheet
+        </button>
+      </div>
+    </header>
+
+    <!-- Metrics & Category Filter Strip -->
+    <section class="metrics-strip" aria-label="Library metrics">
+      <div class="metric-pill">
+        <span class="metric-label">Components</span>
+        <strong class="metric-value tabular-nums" id="statComponents">0</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Datasheets</span>
+        <strong class="metric-value tabular-nums" id="statDocuments">0</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Indexed Pages</span>
+        <strong class="metric-value tabular-nums" id="statPages">0</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Specifications</span>
+        <strong class="metric-value tabular-nums" id="statSpecs">0</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Pins &amp; Rules</span>
+        <strong class="metric-value tabular-nums" id="statPinsNotes">0</strong>
+      </div>
+      <div class="metric-pill metric-health" id="statHealthPill">
+        <span class="status-dot" id="statHealthDot"></span>
+        <span class="metric-label" id="statHealthText">CAS &amp; FTS5 synced</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace-grid">
+      <!-- Left Sidebar: Catalog, Category Chips & Parametric Filter -->
+      <aside class="catalog-panel" aria-label="Component catalog">
+        <div class="panel-header">
+          <div class="category-chips" id="categoryChips" role="group" aria-label="Filter categories"></div>
+          <details class="parametric-filter-box" id="parametricDetails">
+            <summary class="filter-summary">Parametric SI Filter (e.g. v_in &ge; 12V)</summary>
+            <form id="parametricFilterForm" class="filter-form">
+              <div class="filter-row">
+                <input type="text" id="filterSpecKey" placeholder="spec_key (e.g. v_in)" aria-label="Specification key">
+                <select id="filterOp" aria-label="Comparison operator">
+                  <option value="covers">covers</option>
+                  <option value=">=">&ge;</option>
+                  <option value="<=">&le;</option>
+                  <option value="=">=</option>
+                </select>
+                <input type="text" id="filterVal" placeholder="Value (e.g. 12V, 50uA)" aria-label="Target value with unit">
+              </div>
+              <div class="filter-actions">
+                <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnResetFilters">Reset</button>
+              </div>
+            </form>
+          </details>
+        </div>
+
+        <div id="searchHitsBanner" class="search-hits-banner" hidden></div>
+
+        <div class="component-list" id="componentList" role="list">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </aside>
+
+      <!-- Right Detail Pane: Component Engineering Dossier & Datasheet Viewer -->
+      <section class="dossier-panel" id="dossierPanel" aria-live="polite">
+        <div class="empty-state" id="emptyDossierState">
+          <div class="empty-icon" aria-hidden="true">📐</div>
+          <h2 class="empty-title">Select a component or ingest a datasheet</h2>
+          <p class="empty-desc">
+            Pick a component from the catalog or ingest a PDF datasheet via file upload or HTTPS URL.
+            Connected MCP clients can autonomously index datasheets, extract tables &amp; pinouts, and render pages on demand.
+          </p>
+          <button type="button" class="btn btn-primary" id="btnEmptyIngest">+ Ingest First Datasheet</button>
+        </div>
+
+        <div id="activeDossierContent" hidden>
+          <!-- Component Header Card -->
+          <div class="dossier-hero">
+            <div class="dossier-hero-main">
+              <div class="dossier-badges" id="dossierBadges"></div>
+              <h2 class="dossier-mpn" id="dossierMpn">—</h2>
+              <p class="dossier-summary" id="dossierSummary"></p>
+              <div class="dossier-meta-grid" id="dossierMetaGrid"></div>
+            </div>
+            <div class="dossier-hero-actions">
+              <label class="compare-toggle">
+                <input type="checkbox" id="chkCompareCurrent">
+                <span>Compare</span>
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnOpenBoardChecklist">
+                Design Checklist
+              </button>
+            </div>
+          </div>
+
+          <!-- Accessible Single-Row Tablist -->
+          <div class="tabs-shell">
+            <div class="tablist" role="tablist" aria-label="Component dossier views">
+              <button type="button" role="tab" id="tab-specs" aria-selected="true" data-panel="panel-specs">
+                Specifications (<span id="countSpecs" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" role="tab" id="tab-pins" aria-selected="false" data-panel="panel-pins">
+                Pinout (<span id="countPins" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" role="tab" id="tab-notes" aria-selected="false" data-panel="panel-notes">
+                Design Rules &amp; Errata (<span id="countNotes" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" role="tab" id="tab-datasheet" aria-selected="false" data-panel="panel-datasheet">
+                Datasheet Inspector (<span id="countDocs" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" role="tab" id="tab-projects" aria-selected="false" data-panel="panel-projects">
+                Projects &amp; BOM
+              </button>
+            </div>
+
+            <!-- Panel 1: Parametric Specifications -->
+            <div role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" tabindex="0">
+              <div class="tabpanel-inner" id="specsContainer"></div>
+            </div>
+
+            <!-- Panel 2: Pinout -->
+            <div role="tabpanel" id="panel-pins" aria-labelledby="tab-pins" hidden="until-found">
+              <div class="tabpanel-inner" id="pinsContainer"></div>
+            </div>
+
+            <!-- Panel 3: Design Notes -->
+            <div role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden="until-found">
+              <div class="tabpanel-inner" id="notesContainer"></div>
+            </div>
+
+            <!-- Panel 4: Interactive Datasheet Split Reader -->
+            <div role="tabpanel" id="panel-datasheet" aria-labelledby="tab-datasheet" hidden="until-found">
+              <div class="tabpanel-inner">
+                <div class="datasheet-toolbar">
+                  <select id="docSelect" aria-label="Select document"></select>
+                  <div class="page-nav-controls">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnPrevPage" aria-label="Previous page">&larr;</button>
+                    <span class="page-indicator tabular-nums">
+                      Page <input type="number" id="pageNumberInput" min="1" value="1" aria-label="Page number">
+                      / <span id="pageTotalLabel">1</span>
+                    </span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnNextPage" aria-label="Next page">&rarr;</button>
+                  </div>
+                  <div class="highlight-controls">
+                    <input type="text" id="highlightTermsInput" placeholder="Highlight term on page (e.g. GPIO9)" aria-label="Highlight search term on rendered page">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnApplyHighlight">Highlight</button>
+                  </div>
+                  <a id="rawPdfLink" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener">Original PDF &nearr;</a>
+                </div>
+
+                <div class="datasheet-reader-grid">
+                  <nav class="toc-sidebar" aria-label="Table of contents">
+                    <h3 class="subpanel-heading">Outline (TOC)</h3>
+                    <div id="tocList" class="toc-list"></div>
+                  </nav>
+                  <div class="page-render-stage">
+                    <div class="render-frame" id="renderFrame">
+                      <img id="pageRenderImg" alt="Rendered datasheet page" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="extracted-text-pane">
+                    <h3 class="subpanel-heading">Extracted Text &amp; Tables</h3>
+                    <pre class="extracted-pre" id="extractedPageText"></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5: Projects & BOM -->
+            <div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" hidden="until-found">
+              <div class="tabpanel-inner" id="projectsContainer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal 1: Ingest Datasheet (Light-Dismiss <dialog closedby="any">) -->
+  <dialog id="ingestDialog" closedby="any" aria-labelledby="ingestDialogTitle">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <h2 id="ingestDialogTitle">Ingest Datasheet into Inventa</h2>
+        <button type="button" class="btn-icon-close" data-close-dialog="ingestDialog" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="ingestForm" class="dialog-body">
+        <div class="field-grid">
+          <div class="field">
+            <label for="ingestFile">Local PDF / Markdown File</label>
+            <input type="file" id="ingestFile" accept=".pdf,.md,.txt,.json,.csv,.png">
+          </div>
+          <div class="field">
+            <label for="ingestUrl">Or Direct Datasheet URL (HTTPS)</label>
+            <input type="url" id="ingestUrl" placeholder="https://www.espressif.com/sites/default/files/documentation/...">
+          </div>
+        </div>
+        <div class="field-grid three-cols">
+          <div class="field">
+            <label for="ingestMpn">Component MPN</label>
+            <input type="text" id="ingestMpn" placeholder="e.g. ESP32-C3-WROOM-02">
+          </div>
+          <div class="field">
+            <label for="ingestManufacturer">Manufacturer (optional, auto-detect)</label>
+            <input type="text" id="ingestManufacturer" placeholder="e.g. Espressif Systems">
+          </div>
+          <div class="field">
+            <label for="ingestLcsc">LCSC Part ID (optional)</label>
+            <input type="text" id="ingestLcsc" placeholder="e.g. C2934560">
+          </div>
+        </div>
+        <div class="field-grid three-cols">
+          <div class="field">
+            <label for="ingestCategory">Category (optional, auto-detect)</label>
+            <input type="text" id="ingestCategory" placeholder="e.g. Microcontroller / SoC">
+          </div>
+          <div class="field">
+            <label for="ingestPackage">Package / Footprint</label>
+            <input type="text" id="ingestPackage" placeholder="e.g. QFN-32, SOT-23-6">
+          </div>
+          <div class="field">
+            <label for="ingestDocType">Document Type</label>
+            <select id="ingestDocType">
+              <option value="datasheet">Datasheet</option>
+              <option value="reference_manual">Reference Manual</option>
+              <option value="errata">Errata Sheet</option>
+              <option value="app_note">Application Note</option>
+              <option value="package_drawing">Package Drawing</option>
+            </select>
+          </div>
+        </div>
+        <div id="ingestErrorMsg" class="alert alert-danger" hidden></div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="ingestDialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitIngest">Index &amp; Save</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: Side-by-Side Comparison & Board Design Checklist -->
+  <dialog id="overlayDialog" closedby="any" aria-labelledby="overlayDialogTitle">
+    <div class="dialog-card dialog-wide">
+      <div class="dialog-header">
+        <h2 id="overlayDialogTitle">Analysis</h2>
+        <button type="button" class="btn-icon-close" data-close-dialog="overlayDialog" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body" id="overlayDialogBody"></div>
+    </div>
+  </dialog>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

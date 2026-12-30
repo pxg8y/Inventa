@@ -1,0 +1,44 @@
+{
+  "_comment": "Choose one of the configurations below for your MCP client (Antigravity, Claude Desktop, Cursor, VS Code, Windsurf, etc.).",
+  "mcpServers_stdio_uv_repo": {
+    "inventa": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/inventa",
+        "inventa",
+        "--data-dir",
+        "/path/to/inventa/data",
+        "serve",
+        "--transport",
+        "stdio"
+      ]
+    }
+  },
+  "mcpServers_stdio_installed": {
+    "inventa": {
+      "command": "inventa",
+      "args": [
+        "--data-dir",
+        "/path/to/inventa-data",
+        "serve",
+        "--transport",
+        "stdio"
+      ]
+    }
+  },
+  "mcpServers_streamable_http_local": {
+    "inventa": {
+      "url": "http://127.0.0.1:4860/mcp"
+    }
+  },
+  "mcpServers_streamable_http_authenticated": {
+    "inventa": {
+      "url": "https://inventa.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_INVENTA_API_TOKEN"
+      }
+    }
+  }
+}

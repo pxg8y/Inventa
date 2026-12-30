@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inventa-mcp"
+version = "1.0.0"
+description = "Inventa — Autonomous MCP Component Specification & Datasheet Intelligence Library"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+  { name = "pxg8y" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "datasheet",
+  "electronics",
+  "hardware",
+  "kicad",
+  "pcb",
+  "bom",
+  "sqlite",
+  "fts5",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = [
+  "mcp>=1.26.0,<2.0.0",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "pymupdf>=1.25.0",
+  "httpx>=0.28.0",
+  "pydantic>=2.10.0",
+  "python-multipart>=0.0.18",
+]
+
+[project.urls]
+Homepage = "https://github.com/pxg8y/Inventa"
+Repository = "https://github.com/pxg8y/Inventa"
+Issues = "https://github.com/pxg8y/Inventa/issues"
+Changelog = "https://github.com/pxg8y/Inventa/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "coverage>=7.6.0",
+  "ruff>=0.9.0",
+  "pyright>=1.1.390",
+  "bandit>=1.8.0",
+]
+
+[project.scripts]
+inventa = "inventa.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inventa"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["E501", "S101", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S108", "S311", "S603"]
+
+[tool.pyright]
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
