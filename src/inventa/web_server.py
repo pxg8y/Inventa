@@ -506,7 +506,11 @@ def create_web_app(service: InventaService | None = None) -> FastAPI:
         index_file = STATIC_DIR / "index.html"
         if not index_file.is_file():
             return HTMLResponse("<h1>Inventa Web Studio</h1><p>Static UI missing.</p>")
-        return FileResponse(str(index_file), media_type="text/html")
+        return FileResponse(
+            str(index_file),
+            media_type="text/html",
+            headers={"Cache-Control": "no-cache"},
+        )
 
     @app.get("/assets/{asset_name}")
     def serve_asset(asset_name: str) -> FileResponse:
@@ -522,6 +526,7 @@ def create_web_app(service: InventaService | None = None) -> FastAPI:
         return FileResponse(
             str(safe_path),
             media_type=ext_map.get(safe_path.suffix.lower(), "application/octet-stream"),
+            headers={"Cache-Control": "no-cache"},
         )
 
     # Mount Streamable HTTP MCP server (/mcp) last so explicit /api and / routes win

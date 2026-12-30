@@ -1055,6 +1055,24 @@ dialog::backdrop {
   color: light-dark(#be123c, #fda4af);
 }
 
+/* Footer Disclaimer */
+.app-footer {
+  padding: 10px 4px 2px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.footer-disclaimer strong {
+  color: var(--text-secondary);
+}
+
 /* Responsive Breakpoints (Mobile 390x844 & Tablet) */
 @media (max-width: 1120px) {
   .datasheet-reader-grid {

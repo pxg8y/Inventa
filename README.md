@@ -214,6 +214,16 @@ npm run build
 
 ---
 
+## Disclaimer & Engineering Responsibility
+
+> [!IMPORTANT]
+> **No Warranty — Always Verify Against Official Datasheets.**
+> Automated PDF parsing, table and pinout extraction, SI-unit normalization, and AI-assisted design checklists may contain OCR, parsing, or transcription errors, or omit footnotes, errata, and manufacturer revisions. **Always verify critical electrical ratings, absolute maximum limits, pinouts, footprints, thermal constraints, and safety-relevant circuits against the official manufacturer datasheet** before designing PCBs, ordering components, or operating hardware.
+
+Inventa is provided **"AS IS"** without warranty of any kind, express or implied, in accordance with Sections 15 and 16 of the **GNU Affero General Public License v3.0** (see [`LICENSE`](LICENSE)). The authors and contributors assume no responsibility or liability for extraction errors, misinterpretations, board respins, hardware damage, safety incidents, or any direct or consequential losses arising from use of this software or its outputs.
+
+---
+
 ## License
 
 Inventa is licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — see [`LICENSE`](LICENSE) for the full text.

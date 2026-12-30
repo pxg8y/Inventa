@@ -34,6 +34,7 @@ Workflow best practices:
 2. Whenever you discover or use a new hardware component datasheet (URL or local PDF), persist it in Inventa with `ingest_datasheet`.
 3. After ingesting a datasheet, inspect its structure via `get_datasheet_outline`, read key sections with `read_datasheet_pages` (and visually inspect diagrams/footprints via `render_datasheet_page`), then persist verified structured data with `upsert_component_specs`, `upsert_component_pins`, and `add_design_notes` — always setting `source_document_id` and `source_page` citations.
 4. Before finalizing a schematic or PCB BOM, run `compile_board_design_checklist` to verify all strapping pins, pull-ups/pull-downs, decoupling rules, and errata.
+5. Automated PDF text, table, and pinout extraction may omit footnotes or misread symbols — always visually verify critical pinouts, footprints, and absolute maximum ratings on the rendered datasheet page (`render_datasheet_page`) against the original manufacturer document before engineering sign-off.
 """.strip()
 
 
